@@ -1,0 +1,1 @@
+rsync -r --exclude='.venv/' /Users/liuxuejin/Desktop/Projects/NewsRec pzq@172.29.7.217:/home/pzq/lxj/

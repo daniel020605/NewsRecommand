@@ -92,7 +92,7 @@ def _evaluate(model, dataloader, loss_fn, device):
 def train_model(training_config: Dict, feature_columns: List, processed_data: Dict) -> Tuple:
     build_function = training_config['build_function']
     model_params = training_config.get('model_params', {})
-    batch_size = training_config.get('batch_size', 128)
+    batch_size = training_config.get('batch_size', 4096)
     epochs = training_config.get('epochs', 5)
     verbose = training_config.get('verbose', 1)
     learning_rate = training_config.get('learning_rate', 1e-4)
@@ -161,7 +161,4 @@ def train_model(training_config: Dict, feature_columns: List, processed_data: Di
             if verbose:
                 logger.info(f"Epoch {epoch}/{epochs} val_loss={val_loss:.4f}")
 
-    main_model.to(torch.device('cpu'))
-    user_model.to(torch.device('cpu'))
-    item_model.to(torch.device('cpu'))
     return main_model, user_model, item_model

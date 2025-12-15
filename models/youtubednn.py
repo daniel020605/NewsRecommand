@@ -118,7 +118,8 @@ class TorchPredictor(torch.nn.Module):
         return tensor_dict
 
     def predict(self, inputs: Dict[str, np.ndarray], batch_size: int = 4096):
-        device = torch.device("cpu")
+        # 自动检测模型所在的设备，而不是硬编码为CPU
+        device = next(self.parameters()).device
         tensors = self._to_tensor_dict(inputs)
         samples = len(next(iter(tensors.values())))
         self.eval()
